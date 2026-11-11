@@ -1,0 +1,27 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::create('ventas', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('producto_id')->constrained('productos');
+            $table->string('producto_nombre');
+            $table->enum('tipo', ['unidad', 'caja']);
+            $table->integer('cantidad');
+            $table->decimal('total', 10, 2);
+            $table->date('fecha');
+            $table->timestamps();
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::dropIfExists('ventas');
+    }
+};
