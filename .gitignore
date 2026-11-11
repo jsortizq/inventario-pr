@@ -1,0 +1,15 @@
+# Frontend
+front/node_modules/
+front/dist/
+front/.angular/
+
+# Backend
+back/vendor/
+back/.env
+back/storage/logs/*.log
+back/bootstrap/cache/*.php
+
+# IDE
+.idea/
+.vscode/
+*.swp
