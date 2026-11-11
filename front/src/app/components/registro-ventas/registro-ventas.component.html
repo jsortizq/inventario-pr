@@ -1,0 +1,194 @@
+<div class="min-h-screen bg-slate-50 dark:bg-[#0B1120] py-4 sm:py-8 transition-colors">
+  <div class="px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 mb-6 sm:mb-8">
+      <div>
+        <h1 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white tracking-tight">Registro de Ventas</h1>
+        <p class="text-sm text-slate-400 dark:text-slate-500 mt-0.5">Registrar ventas y descontar del inventario</p>
+      </div>
+      <div class="text-right">
+        <p class="text-xs text-slate-500">Total del día</p>
+        <p class="text-xl sm:text-2xl font-bold text-sky-600 dark:text-sky-400">${{ totalVisible.toLocaleString() }}</p>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+      <div class="rounded-2xl border border-slate-200 dark:border-[#1E293B] p-4 bg-white dark:bg-[#0D1322] shadow-sm dark:shadow-none">
+        <p class="text-xs font-medium text-slate-500 uppercase tracking-wider mb-1">Ventas Hoy</p>
+        <p class="text-xl font-bold text-sky-600 dark:text-sky-400">${{ totalVentasHoy.toLocaleString() }}</p>
+      </div>
+      <div class="rounded-2xl border border-slate-200 dark:border-[#1E293B] p-4 bg-white dark:bg-[#0D1322] shadow-sm dark:shadow-none">
+        <p class="text-xs font-medium text-slate-500 uppercase tracking-wider mb-1">Gastos Hoy</p>
+        <p class="text-xl font-bold text-red-500">${{ totalGastosHoy.toLocaleString() }}</p>
+      </div>
+      <div class="rounded-2xl border border-slate-200 dark:border-[#1E293B] p-4 bg-white dark:bg-[#0D1322] shadow-sm dark:shadow-none">
+        <p class="text-xs font-medium text-slate-500 uppercase tracking-wider mb-1">Caja Actual</p>
+        <p class="text-xl font-bold text-emerald-600 dark:text-emerald-400">${{ cajaActual.toLocaleString() }}</p>
+      </div>
+    </div>
+
+    @if (errorMsg()) {
+      <div class="mb-4 px-4 py-3 rounded-xl bg-red-50 dark:bg-red-500/10 border border-red-200 dark:border-red-500/20 text-red-700 dark:text-red-400 text-sm">
+        {{ errorMsg() }}
+      </div>
+    }
+    @if (successMsg()) {
+      <div class="mb-4 px-4 py-3 rounded-xl bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/20 text-emerald-700 dark:text-emerald-400 text-sm">
+        {{ successMsg() }}
+      </div>
+    }
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 sm:gap-6 mb-7">
+      <div class="lg:col-span-1 rounded-2xl border border-slate-200 dark:border-[#1E293B] p-5 sm:p-6 bg-white dark:bg-[#0D1322] shadow-sm dark:shadow-none">
+        <h3 class="text-base font-bold text-slate-900 dark:text-white mb-4">Nueva venta</h3>
+        <div class="space-y-4">
+          <div>
+            <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Producto</label>
+              <select [(ngModel)]="productoId"
+                class="w-full px-3 py-2 bg-slate-50 dark:bg-[#1E293B] border border-slate-200 dark:border-[#334155] rounded-xl text-sm text-slate-700 dark:text-slate-300 focus:outline-none focus:ring-2 focus:ring-sky-500/30">
+                <option [ngValue]="0">Seleccionar</option>
+                @for (p of productosDisponibles; track p.id) {
+                  <option [ngValue]="p.id">{{ p.nombre }} - ${{ p.precioVenta.toLocaleString() }}</option>
+                }
+              </select>
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">Tipo de venta</label>
+            <div class="flex gap-2">
+              <button (click)="tipoVenta = 'unidad'"
+                class="flex-1 px-3 py-2 text-sm font-medium rounded-xl border transition-all"
+                [class]="tipoVenta === 'unidad'
+                  ? 'border-sky-500 bg-sky-50 dark:bg-sky-500/10 text-sky-700 dark:text-sky-400'
+                  : 'border-slate-200 dark:border-[#334155] text-slate-500 hover:border-sky-300'">
+                Unidad
+              </button>
+              <button (click)="tipoVenta = 'caja'"
+                class="flex-1 px-3 py-2 text-sm font-medium rounded-xl border transition-all"
+                [class]="tipoVenta === 'caja'
+                  ? 'border-sky-500 bg-sky-50 dark:bg-sky-500/10 text-sky-700 dark:text-sky-400'
+                  : 'border-slate-200 dark:border-[#334155] text-slate-500 hover:border-sky-300'">
+                Caja / Fardo
+              </button>
+            </div>
+          </div>
+          @if (tipoVenta === 'caja') {
+            <div>
+              <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">N° de cajas</label>
+              <input type="number" [(ngModel)]="cajas" min="1"
+                class="w-full px-3 py-2 bg-slate-50 dark:bg-[#1E293B] border border-slate-200 dark:border-[#334155] rounded-xl text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-sky-500/30">
+              @if (productoId && cajas > 0) {
+                <p class="text-xs text-slate-500 mt-1">Total unidades: {{ unidadesCalculadas }}</p>
+              }
+            </div>
+          } @else {
+            <div>
+              <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Cantidad</label>
+              <input type="number" [(ngModel)]="cantidad" min="1"
+                class="w-full px-3 py-2 bg-slate-50 dark:bg-[#1E293B] border border-slate-200 dark:border-[#334155] rounded-xl text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-sky-500/30">
+            </div>
+          }
+          <button (click)="incluirVenta()"
+            class="w-full px-4 py-2.5 bg-sky-600 text-white text-sm font-semibold rounded-xl hover:bg-sky-700 transition-all shadow-lg shadow-sky-200/50 dark:shadow-sky-600/20">
+            Incluir venta
+          </button>
+        </div>
+        <div class="mt-4 pt-4 border-t border-slate-200 dark:border-[#1E293B]">
+          <button (click)="showGastoForm = !showGastoForm"
+            class="flex items-center gap-2 text-sm text-slate-500 hover:text-slate-700 dark:hover:text-slate-300 transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/>
+            </svg>
+            Registrar gasto
+          </button>
+          @if (showGastoForm) {
+            <div class="mt-3 space-y-3">
+              <div>
+                <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Concepto</label>
+                <input type="text" [(ngModel)]="nuevoGastoConcepto" placeholder="Ej: Flete, agua, etc"
+                  class="w-full px-3 py-2 bg-slate-50 dark:bg-[#1E293B] border border-slate-200 dark:border-[#334155] rounded-xl text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-red-500/30">
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Monto $</label>
+                <input type="number" [(ngModel)]="nuevoGastoMonto" min="1"
+                  class="w-full px-3 py-2 bg-slate-50 dark:bg-[#1E293B] border border-slate-200 dark:border-[#334155] rounded-xl text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-red-500/30">
+              </div>
+              <button (click)="agregarGasto()"
+                class="w-full px-4 py-2.5 bg-red-600 text-white text-sm font-semibold rounded-xl hover:bg-red-700 transition-all shadow-lg shadow-red-200/50 dark:shadow-red-600/20">
+                Agregar gasto
+              </button>
+            </div>
+          }
+        </div>
+      </div>
+
+      <div class="lg:col-span-2 rounded-2xl border border-slate-200 dark:border-[#1E293B] bg-white dark:bg-[#0D1322] shadow-sm dark:shadow-none overflow-hidden">
+        <div class="px-4 sm:px-6 py-4 border-b border-slate-200 dark:border-[#1E293B] flex items-center justify-between">
+          <h3 class="text-sm font-semibold text-slate-700 dark:text-slate-300">Ventas del día</h3>
+          @if (ventasPendientes().length > 0) {
+            <span class="text-xs px-2 py-0.5 rounded-full bg-amber-100 dark:bg-amber-500/10 text-amber-700 dark:text-amber-400 font-medium">
+              {{ ventasPendientes().length }} pendiente(s)
+            </span>
+          }
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm">
+            <thead>
+              <tr class="text-left text-xs text-slate-500 uppercase tracking-wider border-b border-slate-200 dark:border-[#1E293B] bg-slate-50 dark:bg-[#0B1120]/50">
+                <th class="px-4 sm:px-6 py-3 font-medium">Producto</th>
+                <th class="px-4 sm:px-6 py-3 font-medium">Tipo</th>
+                <th class="px-4 sm:px-6 py-3 font-medium text-right">Cantidad</th>
+                <th class="px-4 sm:px-6 py-3 font-medium text-right hidden sm:table-cell">Unidades</th>
+                <th class="px-4 sm:px-6 py-3 font-medium text-right">Total</th>
+                <th class="px-4 sm:px-6 py-3 font-medium text-center w-20">Estado</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (v of ventasVisibles; track $index) {
+                <tr class="border-b border-slate-100 dark:border-[#1E293B]/50"
+                  [class]="'id' in v ? '' : 'bg-amber-50/50 dark:bg-amber-500/5'">
+                  <td class="px-4 sm:px-6 py-3 text-slate-700 dark:text-slate-300 text-sm">{{ v.productoNombre }}</td>
+                  <td class="px-4 sm:px-6 py-3">
+                    <span class="text-xs px-2 py-0.5 rounded-full font-medium"
+                      [class]="v.tipo === 'caja'
+                        ? 'bg-sky-100 dark:bg-sky-500/10 text-sky-700 dark:text-sky-400'
+                        : 'bg-slate-100 dark:bg-slate-500/10 text-slate-600 dark:text-slate-400'">
+                      {{ v.tipo === 'caja' ? 'Caja' : 'Und' }}
+                    </span>
+                  </td>
+                  <td class="px-4 sm:px-6 py-3 text-right text-slate-700 dark:text-slate-300">x{{ v.cantidad }}</td>
+                  <td class="px-4 sm:px-6 py-3 text-right text-slate-700 dark:text-slate-300 hidden sm:table-cell">{{ 'totalUnidades' in v ? v.totalUnidades : v.cantidad }}</td>
+                  <td class="px-4 sm:px-6 py-3 text-right font-semibold text-slate-900 dark:text-white">${{ v.total.toLocaleString() }}</td>
+                  <td class="px-4 sm:px-6 py-3 text-center">
+                    @if ('id' in v) {
+                      <span class="text-xs px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 font-medium">Registrado</span>
+                    } @else {
+                      <span class="text-xs px-2 py-0.5 rounded-full bg-amber-100 dark:bg-amber-500/10 text-amber-700 dark:text-amber-400 font-medium">Pendiente</span>
+                    }
+                  </td>
+                </tr>
+              }
+              @empty {
+                <tr><td colspan="6" class="px-4 sm:px-6 py-10 text-center text-slate-500">Sin ventas registradas hoy</td></tr>
+              }
+            </tbody>
+            @if (ventasVisibles.length > 0) {
+              <tfoot>
+                <tr class="border-t border-slate-200 dark:border-[#1E293B] bg-slate-50 dark:bg-[#0B1120]/30">
+                  <td colspan="5" class="px-4 sm:px-6 py-3 text-right text-sm font-semibold text-slate-800 dark:text-white">Total</td>
+                  <td class="px-4 sm:px-6 py-3 text-right font-bold text-sky-600 dark:text-sky-400">${{ totalVisible.toLocaleString() }}</td>
+                </tr>
+              </tfoot>
+            }
+          </table>
+        </div>
+        @if (ventasPendientes().length > 0) {
+          <div class="px-4 sm:px-6 py-4 border-t border-slate-200 dark:border-[#1E293B]">
+            <button (click)="guardarVentasDia()"
+              class="w-full px-4 py-2.5 bg-emerald-600 text-white text-sm font-semibold rounded-xl hover:bg-emerald-700 transition-all shadow-lg shadow-emerald-200/50 dark:shadow-emerald-600/20">
+              Registrar {{ ventasPendientes().length }} venta(s) pendiente(s)
+            </button>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</div>

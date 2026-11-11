@@ -2,6 +2,8 @@
 front/node_modules/
 front/dist/
 front/.angular/
+front/.opencode/
+front/.vscode/
 
 # Backend
 back/vendor/
@@ -11,5 +13,9 @@ back/bootstrap/cache/*.php
 
 # IDE
 .idea/
-.vscode/
 *.swp
+
+# Old logos
+front/src/assets/imagenes/
+front/public/logo.png
+front/public/logo_blanco.png

@@ -1,0 +1,209 @@
+<div class="min-h-screen bg-slate-50 dark:bg-[#0B1120] py-4 sm:py-8 transition-colors">
+  <div class="px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 mb-6 sm:mb-8">
+      <div>
+        <h1 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white tracking-tight">Eliminar Ventas</h1>
+        <p class="text-sm text-slate-400 dark:text-slate-500 mt-0.5">Eliminar ventas incorrectas y devolver stock al inventario</p>
+      </div>
+    </div>
+
+    @if (errorMsg()) {
+      <div class="mb-4 px-4 py-3 rounded-xl bg-red-50 dark:bg-red-500/10 border border-red-200 dark:border-red-500/20 text-red-700 dark:text-red-400 text-sm">
+        {{ errorMsg() }}
+      </div>
+    }
+    @if (successMsg()) {
+      <div class="mb-4 px-4 py-3 rounded-xl bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/20 text-emerald-700 dark:text-emerald-400 text-sm">
+        {{ successMsg() }}
+      </div>
+    }
+
+    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 mb-6">
+      <div class="relative flex-1">
+        <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+        </svg>
+        <input type="text" [ngModel]="busqueda()" (ngModelChange)="busqueda.set($event)" placeholder="Buscar por nombre de producto..."
+          class="w-full pl-10 pr-4 py-2.5 bg-white dark:bg-[#0D1322] border border-slate-200 dark:border-[#1E293B] rounded-xl text-sm text-slate-700 dark:text-slate-300 focus:outline-none focus:ring-2 focus:ring-sky-500/30 shadow-sm dark:shadow-none">
+      </div>
+    </div>
+
+    <div class="flex gap-2 mb-6">
+      <button (click)="cambiarPestana('eliminar')"
+        class="px-4 py-2 text-sm font-medium rounded-xl border transition-all"
+        [class]="pestanaActiva() === 'eliminar'
+          ? 'border-red-500 bg-red-50 dark:bg-red-500/10 text-red-700 dark:text-red-400'
+          : 'border-slate-200 dark:border-[#334155] text-slate-500 hover:border-red-300'">
+        Eliminar venta
+      </button>
+      <button (click)="cambiarPestana('historial')"
+        class="px-4 py-2 text-sm font-medium rounded-xl border transition-all"
+        [class]="pestanaActiva() === 'historial'
+          ? 'border-sky-500 bg-sky-50 dark:bg-sky-500/10 text-sky-700 dark:text-sky-400'
+          : 'border-slate-200 dark:border-[#334155] text-slate-500 hover:border-sky-300'">
+        Historial
+      </button>
+    </div>
+
+    @if (pestanaActiva() === 'eliminar') {
+      <div class="rounded-2xl border border-slate-200 dark:border-[#1E293B] bg-white dark:bg-[#0D1322] shadow-sm dark:shadow-none overflow-hidden">
+        <div class="px-4 sm:px-6 py-4 border-b border-slate-200 dark:border-[#1E293B] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+          <h3 class="text-sm font-semibold text-slate-700 dark:text-slate-300">Ventas registradas</h3>
+          <div class="flex items-center gap-3">
+            <label class="text-xs text-slate-500">Filtrar por fecha:</label>
+            <input type="date" [ngModel]="fechaFiltro()" (ngModelChange)="fechaFiltro.set($event)"
+              class="px-3 py-1.5 bg-slate-50 dark:bg-[#1E293B] border border-slate-200 dark:border-[#334155] rounded-xl text-sm text-slate-700 dark:text-slate-300 focus:outline-none focus:ring-2 focus:ring-red-500/30">
+          </div>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm">
+            <thead>
+              <tr class="text-left text-xs text-slate-500 uppercase tracking-wider border-b border-slate-200 dark:border-[#1E293B] bg-slate-50 dark:bg-[#0B1120]/50">
+                <th class="px-4 sm:px-6 py-3 font-medium">Producto</th>
+                <th class="px-4 sm:px-6 py-3 font-medium">Tipo</th>
+                <th class="px-4 sm:px-6 py-3 font-medium text-right">Cantidad</th>
+                <th class="px-4 sm:px-6 py-3 font-medium text-right">Total</th>
+                <th class="px-4 sm:px-6 py-3 font-medium text-center w-24">Acción</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (v of ventasFiltradas; track v.id) {
+                <tr class="border-b border-slate-100 dark:border-[#1E293B]/50 hover:bg-slate-50 dark:hover:bg-[#0B1120]/50 transition-colors">
+                  <td class="px-4 sm:px-6 py-3 text-slate-700 dark:text-slate-300 text-sm">{{ v.productoNombre }}</td>
+                  <td class="px-4 sm:px-6 py-3">
+                    <span class="text-xs px-2 py-0.5 rounded-full font-medium"
+                      [class]="v.tipo === 'caja'
+                        ? 'bg-sky-100 dark:bg-sky-500/10 text-sky-700 dark:text-sky-400'
+                        : 'bg-slate-100 dark:bg-slate-500/10 text-slate-600 dark:text-slate-400'">
+                      {{ v.tipo === 'caja' ? 'Caja' : 'Und' }}
+                    </span>
+                  </td>
+                  <td class="px-4 sm:px-6 py-3 text-right text-slate-700 dark:text-slate-300">x{{ v.cantidad }}</td>
+                  <td class="px-4 sm:px-6 py-3 text-right font-semibold text-slate-900 dark:text-white">${{ v.total.toLocaleString() }}</td>
+                  <td class="px-4 sm:px-6 py-3 text-center">
+                    <button (click)="seleccionarVenta(v)"
+                      class="px-3 py-1.5 text-xs font-semibold text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-500/10 rounded-lg hover:bg-red-100 dark:hover:bg-red-500/20 transition-colors">
+                      Eliminar
+                    </button>
+                  </td>
+                </tr>
+              }
+              @empty {
+                <tr><td colspan="5" class="px-4 sm:px-6 py-10 text-center text-slate-500">No hay ventas para esta fecha</td></tr>
+              }
+            </tbody>
+            @if (ventasFiltradas.length > 0) {
+              <tfoot>
+                <tr class="border-t border-slate-200 dark:border-[#1E293B] bg-slate-50 dark:bg-[#0B1120]/30">
+                  <td colspan="3" class="px-4 sm:px-6 py-3 text-right text-sm font-semibold text-slate-800 dark:text-white">Total</td>
+                  <td class="px-4 sm:px-6 py-3 text-right font-bold text-red-600 dark:text-red-400">${{ totalVentasFiltradas.toLocaleString() }}</td>
+                  <td></td>
+                </tr>
+              </tfoot>
+            }
+          </table>
+        </div>
+      </div>
+    }
+
+    @if (pestanaActiva() === 'historial') {
+      <div class="rounded-2xl border border-slate-200 dark:border-[#1E293B] bg-white dark:bg-[#0D1322] shadow-sm dark:shadow-none overflow-hidden">
+        <div class="px-4 sm:px-6 py-4 border-b border-slate-200 dark:border-[#1E293B] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+          <h3 class="text-sm font-semibold text-slate-700 dark:text-slate-300">Historial de eliminaciones</h3>
+          <div class="flex items-center gap-3">
+            <label class="text-xs text-slate-500">Filtrar por fecha:</label>
+            <input type="date" [ngModel]="fechaHistorial()" (ngModelChange)="fechaHistorial.set($event); cargarHistorial()"
+              class="px-3 py-1.5 bg-slate-50 dark:bg-[#1E293B] border border-slate-200 dark:border-[#334155] rounded-xl text-sm text-slate-700 dark:text-slate-300 focus:outline-none focus:ring-2 focus:ring-sky-500/30">
+          </div>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm">
+            <thead>
+              <tr class="text-left text-xs text-slate-500 uppercase tracking-wider border-b border-slate-200 dark:border-[#1E293B] bg-slate-50 dark:bg-[#0B1120]/50">
+                <th class="px-4 sm:px-6 py-3 font-medium">Producto</th>
+                <th class="px-4 sm:px-6 py-3 font-medium">Tipo</th>
+                <th class="px-4 sm:px-6 py-3 font-medium text-right">Cantidad</th>
+                <th class="px-4 sm:px-6 py-3 font-medium text-right">Unidades devueltas</th>
+                <th class="px-4 sm:px-6 py-3 font-medium text-right">Total</th>
+                <th class="px-4 sm:px-6 py-3 font-medium">Motivo</th>
+                <th class="px-4 sm:px-6 py-3 font-medium">Eliminado por</th>
+                <th class="px-4 sm:px-6 py-3 font-medium">Fecha original</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (v of historialFiltrado; track v.id) {
+                <tr class="border-b border-slate-100 dark:border-[#1E293B]/50">
+                  <td class="px-4 sm:px-6 py-3 text-slate-700 dark:text-slate-300 text-sm">{{ v.productoNombre }}</td>
+                  <td class="px-4 sm:px-6 py-3">
+                    <span class="text-xs px-2 py-0.5 rounded-full font-medium"
+                      [class]="v.tipo === 'caja'
+                        ? 'bg-sky-100 dark:bg-sky-500/10 text-sky-700 dark:text-sky-400'
+                        : 'bg-slate-100 dark:bg-slate-500/10 text-slate-600 dark:text-slate-400'">
+                      {{ v.tipo === 'caja' ? 'Caja' : 'Und' }}
+                    </span>
+                  </td>
+                  <td class="px-4 sm:px-6 py-3 text-right text-slate-700 dark:text-slate-300">x{{ v.cantidad }}</td>
+                  <td class="px-4 sm:px-6 py-3 text-right text-emerald-600 dark:text-emerald-400 font-medium">{{ v.unidadesDevueltas }}</td>
+                  <td class="px-4 sm:px-6 py-3 text-right font-semibold text-slate-900 dark:text-white">${{ v.total.toLocaleString() }}</td>
+                  <td class="px-4 sm:px-6 py-3 text-slate-600 dark:text-slate-400 text-xs max-w-[200px] truncate" title="{{ v.motivo }}">{{ v.motivo }}</td>
+                  <td class="px-4 sm:px-6 py-3 text-slate-600 dark:text-slate-400 text-xs">{{ v.eliminadoPorNombre ?? 'ID: ' + v.eliminadoPor }}</td>
+                  <td class="px-4 sm:px-6 py-3 text-slate-500 text-xs">{{ v.fechaVentaOriginal }}</td>
+                </tr>
+              }
+              @empty {
+                <tr><td colspan="8" class="px-4 sm:px-6 py-10 text-center text-slate-500">No hay eliminaciones registradas</td></tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+    }
+
+    @if (showConfirmacion()) {
+      <div class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm" (click)="cancelar()">
+        <div class="bg-white dark:bg-[#0D1322] rounded-2xl border border-slate-200 dark:border-[#1E293B] shadow-2xl w-full max-w-md mx-4 p-6" (click)="$event.stopPropagation()">
+          <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Confirmar eliminación</h3>
+          <p class="text-sm text-slate-500 dark:text-slate-400 mb-4">Esta acción devolverá el stock al inventario y no se puede deshacer.</p>
+
+          @if (ventaSeleccionada(); as venta) {
+            <div class="bg-slate-50 dark:bg-[#1E293B] rounded-xl p-4 mb-4 space-y-2">
+              <div class="flex justify-between text-sm">
+                <span class="text-slate-500">Producto:</span>
+                <span class="font-semibold text-slate-900 dark:text-white">{{ venta.productoNombre }}</span>
+              </div>
+              <div class="flex justify-between text-sm">
+                <span class="text-slate-500">Tipo:</span>
+                <span class="text-slate-700 dark:text-slate-300">{{ venta.tipo === 'caja' ? 'Caja' : 'Unidad' }}</span>
+              </div>
+              <div class="flex justify-between text-sm">
+                <span class="text-slate-500">Cantidad:</span>
+                <span class="text-slate-700 dark:text-slate-300">{{ venta.cantidad }}</span>
+              </div>
+              <div class="flex justify-between text-sm">
+                <span class="text-slate-500">Total:</span>
+                <span class="font-semibold text-red-600 dark:text-red-400">${{ venta.total.toLocaleString() }}</span>
+              </div>
+            </div>
+
+            <div class="mb-4">
+              <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Motivo de eliminación *</label>
+              <textarea [(ngModel)]="motivo" rows="3" placeholder="Escribe el motivo por el cual eliminas esta venta..."
+                class="w-full px-3 py-2 bg-slate-50 dark:bg-[#1E293B] border border-slate-200 dark:border-[#334155] rounded-xl text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-red-500/30 resize-none"></textarea>
+            </div>
+          }
+
+          <div class="flex gap-3">
+            <button (click)="cancelar()"
+              class="flex-1 px-4 py-2.5 text-sm font-medium text-slate-700 dark:text-slate-300 bg-slate-100 dark:bg-[#1E293B] rounded-xl hover:bg-slate-200 dark:hover:bg-[#334155] transition-colors">
+              Cancelar
+            </button>
+            <button (click)="confirmarEliminacion()" [disabled]="!motivo()"
+              class="flex-1 px-4 py-2.5 text-sm font-semibold text-white bg-red-600 rounded-xl hover:bg-red-700 transition-all disabled:opacity-50 disabled:cursor-not-allowed shadow-lg shadow-red-200/50 dark:shadow-red-600/20">
+              Confirmar
+            </button>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+</div>

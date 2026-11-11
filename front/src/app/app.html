@@ -1,0 +1,24 @@
+@if (auth.isAuthenticated()) {
+  @if (isDemo) {
+    <div class="bg-indigo-600 text-white text-center text-xs py-1.5 px-4 font-medium tracking-wide z-[60] relative">
+      🚀 Demo interactiva — los datos se guardan en tu navegador y se pueden reiniciar.
+    </div>
+  }
+  <div class="flex min-h-screen" [class.dark]="theme.darkMode()">
+    <app-sidebar [abierto]="menuAbierto()" (cerrar)="menuAbierto.set(false)" />
+    @if (menuAbierto()) {
+      <div class="fixed inset-0 bg-black/40 z-30 lg:hidden" (click)="menuAbierto.set(false)"></div>
+    }
+    <main class="flex-1 min-w-0">
+      <router-outlet />
+    </main>
+  </div>
+  <button (click)="menuAbierto.set(true)"
+    class="fixed bottom-5 left-5 z-50 lg:hidden w-12 h-12 rounded-full bg-sky-600 text-white shadow-lg flex items-center justify-center hover:bg-sky-700 active:scale-95 transition-all">
+    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+    </svg>
+  </button>
+} @else {
+  <router-outlet />
+}

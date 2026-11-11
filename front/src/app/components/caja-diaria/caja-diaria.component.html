@@ -1,0 +1,166 @@
+<div class="min-h-screen bg-slate-50 dark:bg-[#0B1120] py-4 sm:py-8 transition-colors">
+  <div class="px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 mb-6 sm:mb-8">
+      <div>
+        <h1 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white tracking-tight">Caja Diaria</h1>
+        <p class="text-sm text-slate-400 dark:text-slate-500 mt-0.5">Base - Gastos + Ventas = Ganancia Neta</p>
+      </div>
+      <div class="flex items-center gap-2">
+        <button (click)="diasAnteriores()"
+          class="p-2 rounded-xl border border-slate-200 dark:border-[#1E293B] bg-white dark:bg-[#0D1322] text-slate-500 hover:text-slate-700 dark:hover:text-white hover:border-sky-300 dark:hover:border-sky-500/30 transition-all">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+          </svg>
+        </button>
+        <input type="date" [value]="fechaSeleccionada()" (change)="cambiarFecha($event)"
+          [max]="hoyISO"
+          class="px-3 py-2 bg-white dark:bg-[#0D1322] border border-slate-200 dark:border-[#1E293B] rounded-xl text-sm font-medium text-slate-700 dark:text-slate-300 focus:outline-none focus:ring-2 focus:ring-sky-500/30 cursor-pointer">
+        <button (click)="diasSiguientes()"
+          class="p-2 rounded-xl border border-slate-200 dark:border-[#1E293B] bg-white dark:bg-[#0D1322] text-slate-500 hover:text-slate-700 dark:hover:text-white hover:border-sky-300 dark:hover:border-sky-500/30 transition-all">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+          </svg>
+        </button>
+        @if (fechaSeleccionada() !== hoyISO) {
+          <button (click)="irHoy()"
+            class="px-3 py-2 text-xs font-medium text-sky-600 dark:text-sky-400 bg-sky-50 dark:bg-sky-500/10 border border-sky-200 dark:border-sky-500/20 rounded-xl hover:bg-sky-100 dark:hover:bg-sky-500/20 transition-colors">
+            Ir a hoy
+          </button>
+        }
+      </div>
+    </div>
+
+    <p class="text-xs text-slate-400 dark:text-slate-500 mb-4 capitalize">{{ nombreDia }}</p>
+
+    @if (errorMsg()) {
+      <div class="mb-4 px-4 py-3 rounded-xl bg-red-50 dark:bg-red-500/10 border border-red-200 dark:border-red-500/20 text-sm text-red-600 dark:text-red-400">
+        {{ errorMsg() }}
+      </div>
+    }
+    @if (successMsg()) {
+      <div class="mb-4 px-4 py-3 rounded-xl bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/20 text-sm text-emerald-600 dark:text-emerald-400">
+        {{ successMsg() }}
+      </div>
+    }
+
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-5 mb-6 sm:mb-7">
+      <div class="rounded-2xl border border-slate-200 dark:border-[#1E293B] p-3 sm:p-5 bg-white dark:bg-[#0D1322] shadow-sm dark:shadow-none group">
+        <p class="text-xs font-medium text-slate-500 uppercase tracking-wider mb-1">Base</p>
+        @if (editandoBase) {
+          <div class="flex items-center gap-2">
+            <input type="number" [(ngModel)]="baseTemporal"
+              class="w-full text-xl sm:text-2xl font-bold text-slate-900 dark:text-white bg-transparent border-b-2 border-sky-500 focus:outline-none">
+            <button (click)="guardarBase()" class="text-emerald-500 hover:text-emerald-600 transition-colors">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
+              </svg>
+            </button>
+            <button (click)="cancelarEditarBase()" class="text-slate-400 hover:text-slate-600 transition-colors">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+              </svg>
+            </button>
+          </div>
+        } @else {
+          <div class="flex items-center gap-2 cursor-pointer" (click)="iniciarEditarBase()">
+            <p class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">${{ inv.cajaBase().toLocaleString() }}</p>
+            <svg class="w-3.5 h-3.5 text-slate-400 opacity-0 group-hover:opacity-100 transition-opacity" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+            </svg>
+          </div>
+        }
+      </div>
+      <div class="rounded-2xl border border-sky-200 dark:border-sky-500/20 p-3 sm:p-5 bg-sky-50 dark:bg-sky-500/5 shadow-sm dark:shadow-none">
+        <p class="text-xs font-medium text-sky-600 dark:text-sky-400 uppercase tracking-wider mb-1">+ Ventas</p>
+        <p class="text-xl sm:text-2xl font-bold text-sky-600 dark:text-sky-400">${{ totalVentas.toLocaleString() }}</p>
+      </div>
+      <div class="rounded-2xl border border-red-200 dark:border-red-500/20 p-3 sm:p-5 bg-red-50 dark:bg-red-500/5 shadow-sm dark:shadow-none">
+        <p class="text-xs font-medium text-red-600 dark:text-red-400 uppercase tracking-wider mb-1">- Gastos</p>
+        <p class="text-xl sm:text-2xl font-bold text-red-600 dark:text-red-400">${{ totalGastos.toLocaleString() }}</p>
+      </div>
+      <div class="rounded-2xl border border-emerald-200 dark:border-emerald-500/20 p-3 sm:p-5 bg-emerald-50 dark:bg-emerald-500/5 shadow-sm dark:shadow-none">
+        <p class="text-xs font-medium text-emerald-600 dark:text-emerald-400 uppercase tracking-wider mb-1">= Ganancia</p>
+        <p class="text-xl sm:text-2xl font-bold text-emerald-600 dark:text-emerald-400">${{ gananciaNeta.toLocaleString() }}</p>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 sm:gap-6">
+      <div class="rounded-2xl border border-slate-200 dark:border-[#1E293B] bg-white dark:bg-[#0D1322] shadow-sm dark:shadow-none overflow-hidden">
+        <div class="px-4 sm:px-6 py-4 border-b border-slate-200 dark:border-[#1E293B] flex items-center justify-between">
+          <h3 class="text-sm font-semibold text-slate-700 dark:text-slate-300">Gastos del día</h3>
+          <button (click)="showGastoForm = !showGastoForm"
+            class="text-xs px-3 py-1.5 bg-slate-100 dark:bg-[#1E293B] text-slate-600 dark:text-slate-400 rounded-lg hover:bg-slate-200 dark:hover:bg-[#334155] transition-colors">
+            + Añadir
+          </button>
+        </div>
+        @if (showGastoForm) {
+          <div class="px-4 sm:px-6 py-4 border-b border-slate-200 dark:border-[#1E293B] bg-slate-50 dark:bg-[#0B1120]/50">
+            <div class="flex flex-col sm:flex-row gap-3">
+              <input type="text" placeholder="Concepto" [(ngModel)]="nuevoGastoConcepto"
+                class="flex-1 px-3 py-2 bg-white dark:bg-[#1E293B] border border-slate-200 dark:border-[#334155] rounded-xl text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-500/30">
+              <input type="number" placeholder="Monto" [(ngModel)]="nuevoGastoMonto"
+                class="w-full sm:w-32 px-3 py-2 bg-white dark:bg-[#1E293B] border border-slate-200 dark:border-[#334155] rounded-xl text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-500/30">
+              <button (click)="agregarGasto()"
+                class="w-full sm:w-auto px-4 py-2 bg-sky-600 text-white text-sm font-semibold rounded-xl hover:bg-sky-700 transition-all">
+                Añadir
+              </button>
+            </div>
+          </div>
+        }
+        <div class="divide-y divide-slate-100 dark:divide-[#1E293B]/50 max-h-80 overflow-y-auto">
+          @for (g of gastosFiltrados; track g.id) {
+            <div class="flex items-center justify-between px-4 sm:px-6 py-3 sm:py-3.5">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-8 h-8 rounded-lg bg-red-100 dark:bg-red-500/10 flex items-center justify-center shrink-0">
+                  <svg class="w-4 h-4 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                  </svg>
+                </div>
+                <span class="text-sm text-slate-700 dark:text-slate-300 truncate">{{ g.concepto }}</span>
+              </div>
+              <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+                <span class="text-sm font-semibold text-red-500">-${{ g.monto.toLocaleString() }}</span>
+                <button (click)="inv.eliminarGasto(g.id)"
+                  class="text-slate-400 hover:text-red-500 transition-colors">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          }
+          @empty {
+            <div class="px-4 sm:px-6 py-8 text-center text-sm text-slate-500">Sin gastos registrados</div>
+          }
+        </div>
+      </div>
+
+      <div class="rounded-2xl border border-slate-200 dark:border-[#1E293B] bg-white dark:bg-[#0D1322] shadow-sm dark:shadow-none overflow-hidden">
+        <div class="px-4 sm:px-6 py-4 border-b border-slate-200 dark:border-[#1E293B]">
+          <h3 class="text-sm font-semibold text-slate-700 dark:text-slate-300">Ventas del día</h3>
+        </div>
+        <div class="divide-y divide-slate-100 dark:divide-[#1E293B]/50 max-h-80 overflow-y-auto">
+          @for (v of ventasFiltradas; track v.id) {
+            <div class="flex items-center justify-between px-4 sm:px-6 py-3 sm:py-3.5">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-8 h-8 rounded-lg bg-sky-100 dark:bg-sky-500/10 flex items-center justify-center shrink-0">
+                  <svg class="w-4 h-4 text-sky-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 14l6-6m-5.5.5h.01m4.99 5h.01M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16l3.5-2 3.5 2 3.5-2 3.5 2z"/>
+                  </svg>
+                </div>
+                <div class="min-w-0">
+                  <span class="text-sm text-slate-700 dark:text-slate-300 truncate block">{{ v.productoNombre }}</span>
+                  <span class="text-xs text-slate-400">x{{ v.cantidad }} {{ v.tipo === 'caja' ? 'caja' : 'und' }}</span>
+                </div>
+              </div>
+              <span class="text-sm font-semibold text-sky-600 dark:text-sky-400 shrink-0">+${{ v.total.toLocaleString() }}</span>
+            </div>
+          }
+          @empty {
+            <div class="px-4 sm:px-6 py-8 text-center text-sm text-slate-500">Sin ventas registradas</div>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
