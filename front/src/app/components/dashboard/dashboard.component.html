@@ -4,35 +4,35 @@
     <div class="flex items-center gap-2.5">
       <!-- <img src="assets/imagenes/imagen_logo.png" alt="Logo" class="w-40 h-40 object-contain rounded-lg"> -->
       <div>
-        <span class="text-lg font-bold text-slate-900 dark:text-white tracking-tight">PRAGA</span>
-        <p class="text-xs text-slate-500 leading-tight hidden sm:block">Inventario y Caja</p>
+        <span class="text-lg font-bold text-slate-900 dark:text-white tracking-tight">InventarioPR</span>
+        <p class="text-xs text-slate-500 leading-tight hidden sm:block">{{ i18n.t('dashboard.subtitle') }}</p>
       </div>
     </div>
     <div class="flex items-center gap-3">
       <div class="flex items-center gap-2.5">
         <div class="w-9 h-9 rounded-full bg-gradient-to-br from-sky-400 to-blue-600 flex items-center justify-center text-white font-semibold text-sm shadow-lg shadow-blue-600/20">{{ auth.user()?.nombre?.charAt(0) ?? 'U' }}</div>
         <div class="hidden sm:block">
-          <p class="text-sm font-medium text-slate-900 dark:text-white leading-tight">{{ auth.user()?.nombre ?? 'Usuario' }}</p>
-          <p class="text-xs text-slate-500 leading-tight">{{ auth.user()?.role === 'admin' ? 'Administrador' : 'Usuario' }}</p>
+          <p class="text-sm font-medium text-slate-900 dark:text-white leading-tight">{{ auth.user()?.nombre ?? i18n.t('common.user') }}</p>
+          <p class="text-xs text-slate-500 leading-tight">{{ auth.user()?.role === 'admin' ? i18n.t('dashboard.roleAdmin') : i18n.t('dashboard.roleUser') }}</p>
         </div>
       </div>
     </div>
   </header>
 
   <main class="px-4 sm:px-8 py-4 sm:py-7">
-    <h1 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white tracking-tight mb-5 sm:mb-7">Resumen de Inventario y Caja</h1>
+    <h1 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white tracking-tight mb-5 sm:mb-7">{{ i18n.t('dashboard.title') }}</h1>
 
     <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-5 mb-6 sm:mb-7">
       <div class="rounded-2xl border border-slate-200 dark:border-[#1E293B] p-4 sm:p-5 bg-white dark:bg-[#0D1322] shadow-sm dark:shadow-none">
-        <p class="text-xs font-medium text-slate-500 uppercase tracking-wider mb-1">Ganancia Neta</p>
+        <p class="text-xs font-medium text-slate-500 uppercase tracking-wider mb-1">{{ i18n.t('dashboard.netProfit') }}</p>
         <p class="text-2xl sm:text-3xl font-bold text-sky-600 dark:text-sky-400">${{ gananciaNeta().toLocaleString() }}</p>
-        <p class="text-xs text-slate-400 mt-1 hidden sm:block">Utilidad Real (Venta - Compra)</p>
+        <p class="text-xs text-slate-400 mt-1 hidden sm:block">{{ i18n.t('dashboard.netProfitDesc') }}</p>
       </div>
 
       <div class="rounded-2xl border border-slate-200 dark:border-[#1E293B] p-4 sm:p-5 bg-white dark:bg-[#0D1322] shadow-sm dark:shadow-none">
-        <p class="text-xs font-medium text-slate-500 uppercase tracking-wider mb-1">Caja Actual</p>
+        <p class="text-xs font-medium text-slate-500 uppercase tracking-wider mb-1">{{ i18n.t('dashboard.currentCash') }}</p>
         <p class="text-2xl sm:text-3xl font-bold text-emerald-600 dark:text-emerald-400">${{ cajaActual().toLocaleString() }}</p>
-        <p class="text-xs text-slate-400 mt-1 hidden sm:block">Base + Ingresos - Gastos</p>
+        <p class="text-xs text-slate-400 mt-1 hidden sm:block">{{ i18n.t('dashboard.currentCashDesc') }}</p>
       </div>
 
       <div class="rounded-2xl border border-amber-200 dark:border-amber-500/20 p-4 sm:p-5 bg-amber-50 dark:bg-amber-500/5 shadow-sm dark:shadow-none sm:col-span-2 md:col-span-1">
@@ -40,27 +40,27 @@
           <svg class="w-5 h-5 text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L4.082 16.5c-.77.833.192 2.5 1.732 2.5z"/>
           </svg>
-          <p class="text-xs font-medium text-amber-700 dark:text-amber-400 uppercase tracking-wider">Alertas de Stock</p>
+          <p class="text-xs font-medium text-amber-700 dark:text-amber-400 uppercase tracking-wider">{{ i18n.t('dashboard.stockAlerts') }}</p>
         </div>
-        <p class="text-2xl sm:text-3xl font-bold text-amber-600 dark:text-amber-400">{{ alertasStock().length }} Productos en Stock Crítico</p>
+        <p class="text-2xl sm:text-3xl font-bold text-amber-600 dark:text-amber-400">{{ i18n.t('dashboard.criticalProducts', {count: alertasStock().length}) }}</p>
       </div>
     </div>
 
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
       <div class="lg:col-span-2 rounded-2xl border border-slate-200 dark:border-[#1E293B] p-5 sm:p-6 bg-white dark:bg-[#0D1322] shadow-sm dark:shadow-none">
         <div class="flex items-center justify-between mb-3">
-          <h4 class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Tendencia de Gastos vs Ingresos</h4>
+          <h4 class="text-xs font-semibold text-slate-500 uppercase tracking-wider">{{ i18n.t('dashboard.trendTitle') }}</h4>
           <div class="flex gap-1 bg-slate-100 dark:bg-[#1E293B] rounded-lg p-0.5">
             <button (click)="cambiarPeriodo(7)"
               [class]="periodo() === 7
                 ? 'bg-white dark:bg-[#0D1322] text-slate-900 dark:text-white shadow-sm'
                 : 'text-slate-500 hover:text-slate-700 dark:hover:text-slate-300'"
-              class="px-3 py-1 text-xs font-medium rounded-md transition-all">7 días</button>
+              class="px-3 py-1 text-xs font-medium rounded-md transition-all">{{ i18n.t('dashboard.7days') }}</button>
             <button (click)="cambiarPeriodo(30)"
               [class]="periodo() === 30
                 ? 'bg-white dark:bg-[#0D1322] text-slate-900 dark:text-white shadow-sm'
                 : 'text-slate-500 hover:text-slate-700 dark:hover:text-slate-300'"
-              class="px-3 py-1 text-xs font-medium rounded-md transition-all">30 días</button>
+              class="px-3 py-1 text-xs font-medium rounded-md transition-all">{{ i18n.t('dashboard.30days') }}</button>
           </div>
         </div>
         <div class="relative" style="height: 260px;">
@@ -74,7 +74,7 @@
 
       <div class="flex flex-col gap-5">
         <div class="rounded-2xl border border-slate-200 dark:border-[#1E293B] p-5 sm:p-6 bg-white dark:bg-[#0D1322] shadow-sm dark:shadow-none">
-          <h3 class="text-base font-bold text-slate-900 dark:text-white mb-4">Alertas de Reposición</h3>
+          <h3 class="text-base font-bold text-slate-900 dark:text-white mb-4">{{ i18n.t('dashboard.restockAlerts') }}</h3>
           <div class="space-y-3">
             @for (p of alertasStock().slice(0, 3); track p.id) {
               <div class="flex items-center gap-3 px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-[#1E293B] border border-slate-200 dark:border-[#334155]">
@@ -87,13 +87,13 @@
                 <div class="flex-1 min-w-0">
                   <p class="text-sm font-medium text-slate-700 dark:text-slate-300 truncate">{{ p.nombre }}</p>
                   <p class="text-xs text-slate-500">
-                    {{ p.stockUnidades === 0 ? 'Agotado' : 'Stock: ' + p.stockUnidades + ' uds' }}
+                    {{ p.stockUnidades === 0 ? i18n.t('dashboard.outOfStock') : i18n.t('dashboard.stockUnits', {count: p.stockUnidades}) }}
                   </p>
                 </div>
               </div>
             }
             @empty {
-              <p class="text-sm text-slate-500 text-center py-4">Sin alertas de reposición</p>
+              <p class="text-sm text-slate-500 text-center py-4">{{ i18n.t('dashboard.noAlerts') }}</p>
             }
           </div>
         </div>

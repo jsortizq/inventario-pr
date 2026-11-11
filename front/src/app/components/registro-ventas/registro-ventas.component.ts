@@ -1,6 +1,7 @@
 import { Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { InventarioService, VentaDiaria } from '../../services/inventario.service';
+import { I18nService } from '../../i18n/i18n.service';
 
 interface VentaPendiente {
   productoId: number;
@@ -18,6 +19,7 @@ interface VentaPendiente {
 })
 export class RegistroVentasComponent {
   inv = inject(InventarioService);
+  i18n = inject(I18nService);
 
   productoId = 0;
   tipoVenta: 'unidad' | 'caja' = 'unidad';

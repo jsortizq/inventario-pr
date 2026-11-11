@@ -1,5 +1,6 @@
 import { Component, inject, signal } from '@angular/core';
 import { InventarioService } from '../../services/inventario.service';
+import { I18nService } from '../../i18n/i18n.service';
 
 @Component({
   selector: 'app-alertas-stock',
@@ -7,6 +8,7 @@ import { InventarioService } from '../../services/inventario.service';
 })
 export class AlertasStockComponent {
   inv = inject(InventarioService);
+  i18n = inject(I18nService);
   errorMsg = signal('');
 
   constructor() {

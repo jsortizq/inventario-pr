@@ -1,4 +1,10 @@
-<div class="min-h-screen bg-slate-50 dark:bg-[#0B1120] flex items-center justify-center p-6 transition-colors">
+<div class="min-h-screen bg-slate-50 dark:bg-[#0B1120] flex items-center justify-center p-6 transition-colors relative">
+  <!-- Language toggle -->
+  <button (click)="i18n.toggle()"
+    class="absolute top-4 right-4 flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/80 dark:bg-slate-800/80 backdrop-blur border border-slate-200 dark:border-slate-700 text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-white dark:hover:bg-slate-700 transition-colors shadow-sm">
+    🌐 {{ i18n.lang() === 'es' ? 'EN' : 'ES' }}
+  </button>
+
   <div class="w-full max-w-sm">
     <div class="text-center mb-8">
       <svg class="w-14 h-14 mx-auto mb-4" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -6,19 +12,19 @@
         <path d="M17 39V17h5.5v22H17Zm8.25-8V17h5.5v14h-5.5Zm8.25-6V17h5.5v8h-5.5Z" fill="#fff"/>
         <defs><linearGradient id="login-grad" x1="0" y1="0" x2="56" y2="56"><stop stop-color="#6366f1"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs>
       </svg>
-      <p class="text-sm text-slate-500 mt-1">Inventario y Caja</p>
+      <p class="text-sm text-slate-500 mt-1">{{ i18n.t('login.subtitle') }}</p>
     </div>
 
     <div class="rounded-2xl border border-slate-200 dark:border-[#1E293B] p-6 bg-white dark:bg-[#0D1322] shadow-sm dark:shadow-none">
       <div class="space-y-4">
         <div>
-          <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Usuario</label>
-          <input type="text" [(ngModel)]="usuario" placeholder="Ingresa tu usuario"
+          <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">{{ i18n.t('login.username') }}</label>
+          <input type="text" [(ngModel)]="usuario" [placeholder]="i18n.t('login.userPlaceholder')"
             class="w-full px-3 py-2 bg-slate-50 dark:bg-[#1E293B] border border-slate-200 dark:border-[#334155] rounded-xl text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-500/30">
         </div>
         <div>
-          <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Contraseña</label>
-          <input type="password" [(ngModel)]="contrasena" placeholder="Ingresa tu contraseña"
+          <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">{{ i18n.t('login.password') }}</label>
+          <input type="password" [(ngModel)]="contrasena" [placeholder]="i18n.t('login.passPlaceholder')"
             class="w-full px-3 py-2 bg-slate-50 dark:bg-[#1E293B] border border-slate-200 dark:border-[#334155] rounded-xl text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-500/30">
         </div>
         @if (error()) {
@@ -27,18 +33,18 @@
         <button (click)="ingresar()" [disabled]="cargando"
           class="w-full px-4 py-2.5 text-white text-sm font-semibold rounded-xl transition-all shadow-lg shadow-sky-200/50 dark:shadow-sky-600/20"
           [class]="cargando ? 'bg-sky-400 cursor-not-allowed' : 'bg-sky-600 hover:bg-sky-700'">
-          {{ cargando ? 'Ingresando...' : 'Ingresar' }}
+          {{ cargando ? i18n.t('login.submitting') : i18n.t('login.submit') }}
         </button>
       </div>
     </div>
 
     @if (isDemo) {
       <div class="mt-4 rounded-xl border border-indigo-200 dark:border-indigo-800/50 bg-indigo-50 dark:bg-indigo-950/30 p-3 text-xs text-indigo-700 dark:text-indigo-300 space-y-1">
-        <p class="font-semibold">🔑 Credenciales demo:</p>
-        <p>Admin: <code class="bg-indigo-100 dark:bg-indigo-900/50 px-1 rounded">admin</code> / <code class="bg-indigo-100 dark:bg-indigo-900/50 px-1 rounded">admin123</code></p>
-        <p>Vendedor: <code class="bg-indigo-100 dark:bg-indigo-900/50 px-1 rounded">vendedor</code> / <code class="bg-indigo-100 dark:bg-indigo-900/50 px-1 rounded">vend123</code></p>
+        <p class="font-semibold">{{ i18n.t('login.demoCredentials') }}</p>
+        <p>{{ i18n.t('login.demoAdmin') }} <code class="bg-indigo-100 dark:bg-indigo-900/50 px-1 rounded">admin</code> / <code class="bg-indigo-100 dark:bg-indigo-900/50 px-1 rounded">admin123</code></p>
+        <p>{{ i18n.t('login.demoSeller') }} <code class="bg-indigo-100 dark:bg-indigo-900/50 px-1 rounded">vendedor</code> / <code class="bg-indigo-100 dark:bg-indigo-900/50 px-1 rounded">vend123</code></p>
       </div>
     }
-    <p class="text-center text-xs text-slate-400 mt-6">InventarioPR — Sistema de Inventario y Caja</p>
+    <p class="text-center text-xs text-slate-400 mt-6">{{ i18n.t('login.footer') }}</p>
   </div>
 </div>

@@ -1,6 +1,7 @@
 import { Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { InventarioService } from '../../services/inventario.service';
+import { I18nService } from '../../i18n/i18n.service';
 
 @Component({
   selector: 'app-caja-diaria',
@@ -9,6 +10,7 @@ import { InventarioService } from '../../services/inventario.service';
 })
 export class CajaDiariaComponent {
   inv = inject(InventarioService);
+  i18n = inject(I18nService);
 
   nuevoGastoConcepto = '';
   nuevoGastoMonto = 0;
@@ -44,9 +46,10 @@ export class CajaDiariaComponent {
 
   get nombreDia(): string {
     const f = this.fechaSeleccionada();
-    if (f === this.hoyISO) return 'Hoy';
+    if (f === this.hoyISO) return this.i18n.t('common.today');
     const d = new Date(f + 'T12:00:00');
-    return d.toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+    const locale = this.i18n.lang() === 'en' ? 'en-US' : 'es-ES';
+    return d.toLocaleDateString(locale, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
   }
 
   cargarDatos(fecha: string) {

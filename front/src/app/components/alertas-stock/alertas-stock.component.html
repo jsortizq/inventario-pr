@@ -2,11 +2,11 @@
   <div class="px-4 sm:px-6 lg:px-8">
     <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 mb-6 sm:mb-8">
       <div>
-        <h1 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white tracking-tight">Alertas de Stock</h1>
-        <p class="text-sm text-slate-400 dark:text-slate-500 mt-0.5">Productos con inventario crítico que requieren reposición</p>
+        <h1 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white tracking-tight">{{ i18n.t('alerts.title') }}</h1>
+        <p class="text-sm text-slate-400 dark:text-slate-500 mt-0.5">{{ i18n.t('alerts.subtitle') }}</p>
       </div>
       <div class="text-right">
-        <p class="text-xs text-slate-500">Productos críticos</p>
+        <p class="text-xs text-slate-500">{{ i18n.t('alerts.criticalProducts') }}</p>
         <p class="text-xl sm:text-2xl font-bold text-amber-500">{{ criticos.length }} / {{ totalProductos }}</p>
       </div>
     </div>
@@ -19,22 +19,22 @@
 
     <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-5 mb-6 sm:mb-7">
       <div class="rounded-2xl border border-red-200 dark:border-red-500/20 p-4 sm:p-5 bg-red-50 dark:bg-red-500/5 shadow-sm dark:shadow-none">
-        <p class="text-xs font-medium text-red-600 dark:text-red-400 uppercase tracking-wider mb-1">Agotados (stock 0)</p>
+        <p class="text-xs font-medium text-red-600 dark:text-red-400 uppercase tracking-wider mb-1">{{ i18n.t('alerts.outOfStock') }}</p>
         <p class="text-xl sm:text-2xl font-bold text-red-500">{{ criticos.filter(p => p.stockUnidades <= 0).length }}</p>
       </div>
       <div class="rounded-2xl border border-amber-200 dark:border-amber-500/20 p-4 sm:p-5 bg-amber-50 dark:bg-amber-500/5 shadow-sm dark:shadow-none">
-        <p class="text-xs font-medium text-amber-600 dark:text-amber-400 uppercase tracking-wider mb-1">Stock muy bajo</p>
+        <p class="text-xs font-medium text-amber-600 dark:text-amber-400 uppercase tracking-wider mb-1">{{ i18n.t('alerts.veryLow') }}</p>
         <p class="text-xl sm:text-2xl font-bold text-amber-500">{{ criticos.filter(p => p.stockUnidades > 0 && p.stockUnidades <= 2).length }}</p>
       </div>
       <div class="rounded-2xl border border-slate-200 dark:border-[#1E293B] p-4 sm:p-5 bg-white dark:bg-[#0D1322] shadow-sm dark:shadow-none">
-        <p class="text-xs font-medium text-slate-500 uppercase tracking-wider mb-1">% del inventario crítico</p>
+        <p class="text-xs font-medium text-slate-500 uppercase tracking-wider mb-1">{{ i18n.t('alerts.criticalPercent') }}</p>
         <p class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">{{ pctCritico }}%</p>
       </div>
     </div>
 
     <div class="rounded-2xl border border-slate-200 dark:border-[#1E293B] bg-white dark:bg-[#0D1322] shadow-sm dark:shadow-none overflow-hidden">
       <div class="px-4 sm:px-6 py-4 border-b border-slate-200 dark:border-[#1E293B]">
-        <h3 class="text-sm font-semibold text-red-500">Productos que necesitan reposición</h3>
+        <h3 class="text-sm font-semibold text-red-500">{{ i18n.t('alerts.needsRestock') }}</h3>
       </div>
       <div class="divide-y divide-slate-100 dark:divide-[#1E293B]/50">
         @for (p of criticos; track p.id) {
@@ -52,15 +52,15 @@
               </div>
               <p class="text-xs text-slate-500 mt-0.5">
                 @if (p.stockUnidades <= 0) {
-                  <span class="text-red-500 font-semibold">AGOTADO</span>
+                  <span class="text-red-500 font-semibold">{{ i18n.t('alerts.depleted') }}</span>
                 } @else {
-                  Stock: {{ p.stockUnidades }} unidades
+                  {{ i18n.t('alerts.stockCount', {count: p.stockUnidades}) }}
                 }
-                | Costo: ${{ p.precioCompra.toLocaleString() }} | Venta: ${{ p.precioVenta.toLocaleString() }}
+                | {{ i18n.t('alerts.cost') }}: ${{ p.precioCompra.toLocaleString() }} | {{ i18n.t('alerts.sale') }}: ${{ p.precioVenta.toLocaleString() }}
               </p>
             </div>
             <div class="text-right shrink-0">
-              <p class="text-xs text-slate-500 hidden sm:block">Total uds</p>
+              <p class="text-xs text-slate-500 hidden sm:block">{{ i18n.t('alerts.totalUnits') }}</p>
               <p class="text-sm font-bold" [class.text-red-500]="p.stockUnidades <= 5">
                 {{ p.stockUnidades }}
               </p>
@@ -72,8 +72,8 @@
             <svg class="w-10 h-10 sm:w-12 sm:h-12 text-emerald-400 mx-auto mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
             </svg>
-            <p class="text-emerald-600 dark:text-emerald-400 font-medium">Todos los productos tienen stock suficiente</p>
-            <p class="text-sm text-slate-500 mt-1">No hay alertas de reposición activas</p>
+            <p class="text-emerald-600 dark:text-emerald-400 font-medium">{{ i18n.t('alerts.allGood') }}</p>
+            <p class="text-sm text-slate-500 mt-1">{{ i18n.t('alerts.noAlerts') }}</p>
           </div>
         }
       </div>

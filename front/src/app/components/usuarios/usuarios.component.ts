@@ -1,6 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { UsuariosService, Usuario, UsuarioCrear } from '../../services/usuarios.service';
+import { I18nService } from '../../i18n/i18n.service';
 
 @Component({
   selector: 'app-usuarios',
@@ -9,6 +10,7 @@ import { UsuariosService, Usuario, UsuarioCrear } from '../../services/usuarios.
 })
 export class UsuariosComponent {
   srv = inject(UsuariosService);
+  i18n = inject(I18nService);
 
   modalAbierto = false;
   editandoId: number | null = null;

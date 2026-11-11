@@ -2,8 +2,8 @@
   <div class="px-4 sm:px-6 lg:px-8">
     <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 mb-6 sm:mb-8">
       <div>
-        <h1 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white tracking-tight">Caja Diaria</h1>
-        <p class="text-sm text-slate-400 dark:text-slate-500 mt-0.5">Base - Gastos + Ventas = Ganancia Neta</p>
+        <h1 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white tracking-tight">{{ i18n.t('cash.title') }}</h1>
+        <p class="text-sm text-slate-400 dark:text-slate-500 mt-0.5">{{ i18n.t('cash.subtitle') }}</p>
       </div>
       <div class="flex items-center gap-2">
         <button (click)="diasAnteriores()"
@@ -24,7 +24,7 @@
         @if (fechaSeleccionada() !== hoyISO) {
           <button (click)="irHoy()"
             class="px-3 py-2 text-xs font-medium text-sky-600 dark:text-sky-400 bg-sky-50 dark:bg-sky-500/10 border border-sky-200 dark:border-sky-500/20 rounded-xl hover:bg-sky-100 dark:hover:bg-sky-500/20 transition-colors">
-            Ir a hoy
+            {{ i18n.t('common.goToday') }}
           </button>
         }
       </div>
@@ -45,7 +45,7 @@
 
     <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-5 mb-6 sm:mb-7">
       <div class="rounded-2xl border border-slate-200 dark:border-[#1E293B] p-3 sm:p-5 bg-white dark:bg-[#0D1322] shadow-sm dark:shadow-none group">
-        <p class="text-xs font-medium text-slate-500 uppercase tracking-wider mb-1">Base</p>
+        <p class="text-xs font-medium text-slate-500 uppercase tracking-wider mb-1">{{ i18n.t('cash.base') }}</p>
         @if (editandoBase) {
           <div class="flex items-center gap-2">
             <input type="number" [(ngModel)]="baseTemporal"
@@ -71,15 +71,15 @@
         }
       </div>
       <div class="rounded-2xl border border-sky-200 dark:border-sky-500/20 p-3 sm:p-5 bg-sky-50 dark:bg-sky-500/5 shadow-sm dark:shadow-none">
-        <p class="text-xs font-medium text-sky-600 dark:text-sky-400 uppercase tracking-wider mb-1">+ Ventas</p>
+        <p class="text-xs font-medium text-sky-600 dark:text-sky-400 uppercase tracking-wider mb-1">{{ i18n.t('cash.sales') }}</p>
         <p class="text-xl sm:text-2xl font-bold text-sky-600 dark:text-sky-400">${{ totalVentas.toLocaleString() }}</p>
       </div>
       <div class="rounded-2xl border border-red-200 dark:border-red-500/20 p-3 sm:p-5 bg-red-50 dark:bg-red-500/5 shadow-sm dark:shadow-none">
-        <p class="text-xs font-medium text-red-600 dark:text-red-400 uppercase tracking-wider mb-1">- Gastos</p>
+        <p class="text-xs font-medium text-red-600 dark:text-red-400 uppercase tracking-wider mb-1">{{ i18n.t('cash.expenses') }}</p>
         <p class="text-xl sm:text-2xl font-bold text-red-600 dark:text-red-400">${{ totalGastos.toLocaleString() }}</p>
       </div>
       <div class="rounded-2xl border border-emerald-200 dark:border-emerald-500/20 p-3 sm:p-5 bg-emerald-50 dark:bg-emerald-500/5 shadow-sm dark:shadow-none">
-        <p class="text-xs font-medium text-emerald-600 dark:text-emerald-400 uppercase tracking-wider mb-1">= Ganancia</p>
+        <p class="text-xs font-medium text-emerald-600 dark:text-emerald-400 uppercase tracking-wider mb-1">{{ i18n.t('cash.profit') }}</p>
         <p class="text-xl sm:text-2xl font-bold text-emerald-600 dark:text-emerald-400">${{ gananciaNeta.toLocaleString() }}</p>
       </div>
     </div>
@@ -87,22 +87,22 @@
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 sm:gap-6">
       <div class="rounded-2xl border border-slate-200 dark:border-[#1E293B] bg-white dark:bg-[#0D1322] shadow-sm dark:shadow-none overflow-hidden">
         <div class="px-4 sm:px-6 py-4 border-b border-slate-200 dark:border-[#1E293B] flex items-center justify-between">
-          <h3 class="text-sm font-semibold text-slate-700 dark:text-slate-300">Gastos del día</h3>
+          <h3 class="text-sm font-semibold text-slate-700 dark:text-slate-300">{{ i18n.t('cash.dayExpenses') }}</h3>
           <button (click)="showGastoForm = !showGastoForm"
             class="text-xs px-3 py-1.5 bg-slate-100 dark:bg-[#1E293B] text-slate-600 dark:text-slate-400 rounded-lg hover:bg-slate-200 dark:hover:bg-[#334155] transition-colors">
-            + Añadir
+            {{ i18n.t('cash.addExpense') }}
           </button>
         </div>
         @if (showGastoForm) {
           <div class="px-4 sm:px-6 py-4 border-b border-slate-200 dark:border-[#1E293B] bg-slate-50 dark:bg-[#0B1120]/50">
             <div class="flex flex-col sm:flex-row gap-3">
-              <input type="text" placeholder="Concepto" [(ngModel)]="nuevoGastoConcepto"
+              <input type="text" [placeholder]="i18n.t('cash.concept')" [(ngModel)]="nuevoGastoConcepto"
                 class="flex-1 px-3 py-2 bg-white dark:bg-[#1E293B] border border-slate-200 dark:border-[#334155] rounded-xl text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-500/30">
-              <input type="number" placeholder="Monto" [(ngModel)]="nuevoGastoMonto"
+              <input type="number" [placeholder]="i18n.t('cash.amount')" [(ngModel)]="nuevoGastoMonto"
                 class="w-full sm:w-32 px-3 py-2 bg-white dark:bg-[#1E293B] border border-slate-200 dark:border-[#334155] rounded-xl text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-500/30">
               <button (click)="agregarGasto()"
                 class="w-full sm:w-auto px-4 py-2 bg-sky-600 text-white text-sm font-semibold rounded-xl hover:bg-sky-700 transition-all">
-                Añadir
+                {{ i18n.t('common.add') }}
               </button>
             </div>
           </div>
@@ -130,14 +130,14 @@
             </div>
           }
           @empty {
-            <div class="px-4 sm:px-6 py-8 text-center text-sm text-slate-500">Sin gastos registrados</div>
+            <div class="px-4 sm:px-6 py-8 text-center text-sm text-slate-500">{{ i18n.t('cash.noExpenses') }}</div>
           }
         </div>
       </div>
 
       <div class="rounded-2xl border border-slate-200 dark:border-[#1E293B] bg-white dark:bg-[#0D1322] shadow-sm dark:shadow-none overflow-hidden">
         <div class="px-4 sm:px-6 py-4 border-b border-slate-200 dark:border-[#1E293B]">
-          <h3 class="text-sm font-semibold text-slate-700 dark:text-slate-300">Ventas del día</h3>
+          <h3 class="text-sm font-semibold text-slate-700 dark:text-slate-300">{{ i18n.t('cash.daySales') }}</h3>
         </div>
         <div class="divide-y divide-slate-100 dark:divide-[#1E293B]/50 max-h-80 overflow-y-auto">
           @for (v of ventasFiltradas; track v.id) {
@@ -150,14 +150,14 @@
                 </div>
                 <div class="min-w-0">
                   <span class="text-sm text-slate-700 dark:text-slate-300 truncate block">{{ v.productoNombre }}</span>
-                  <span class="text-xs text-slate-400">x{{ v.cantidad }} {{ v.tipo === 'caja' ? 'caja' : 'und' }}</span>
+                  <span class="text-xs text-slate-400">x{{ v.cantidad }} {{ v.tipo === 'caja' ? i18n.t('common.boxShort') : i18n.t('common.unitShort') }}</span>
                 </div>
               </div>
               <span class="text-sm font-semibold text-sky-600 dark:text-sky-400 shrink-0">+${{ v.total.toLocaleString() }}</span>
             </div>
           }
           @empty {
-            <div class="px-4 sm:px-6 py-8 text-center text-sm text-slate-500">Sin ventas registradas</div>
+            <div class="px-4 sm:px-6 py-8 text-center text-sm text-slate-500">{{ i18n.t('cash.noSales') }}</div>
           }
         </div>
       </div>

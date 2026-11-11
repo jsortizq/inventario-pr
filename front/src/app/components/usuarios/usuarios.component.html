@@ -2,15 +2,15 @@
   <div class="px-4 sm:px-6 lg:px-8">
     <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 mb-6 sm:mb-8">
       <div>
-        <h1 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white tracking-tight">Usuarios</h1>
-        <p class="text-sm text-slate-400 dark:text-slate-500 mt-0.5">Gestión de usuarios del sistema</p>
+        <h1 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white tracking-tight">{{ i18n.t('users.title') }}</h1>
+        <p class="text-sm text-slate-400 dark:text-slate-500 mt-0.5">{{ i18n.t('users.subtitle') }}</p>
       </div>
       <button (click)="abrirModal()"
         class="flex items-center gap-2 px-4 sm:px-5 py-2 sm:py-2.5 bg-sky-600 text-white text-sm font-semibold rounded-xl hover:bg-sky-700 active:bg-sky-800 transition-all shadow-lg shadow-sky-200/50 dark:shadow-sky-600/20">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"/>
         </svg>
-        Nuevo usuario
+        {{ i18n.t('users.newUser') }}
       </button>
     </div>
 
@@ -20,7 +20,7 @@
           <svg class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
           </svg>
-          <input type="text" placeholder="Buscar por nombre, cédula o usuario..." [(ngModel)]="busqueda"
+          <input type="text" [placeholder]="i18n.t('users.searchPlaceholder')" [(ngModel)]="busqueda"
             class="w-full pl-9 pr-3 py-2 bg-slate-50 dark:bg-[#1E293B] border border-slate-200 dark:border-[#334155] rounded-xl text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-500/30">
         </div>
       </div>
@@ -29,11 +29,11 @@
         <table class="w-full text-sm">
           <thead>
             <tr class="text-left text-xs text-slate-500 uppercase tracking-wider border-b border-slate-200 dark:border-[#1E293B] bg-slate-50 dark:bg-[#0B1120]/50">
-              <th class="px-5 py-3.5 font-medium">Nombre</th>
-              <th class="px-5 py-3.5 font-medium">Cédula</th>
-              <th class="px-5 py-3.5 font-medium">Usuario</th>
-              <th class="px-5 py-3.5 font-medium">Rol</th>
-              <th class="px-5 py-3.5 font-medium text-right">Acciones</th>
+              <th class="px-5 py-3.5 font-medium">{{ i18n.t('users.colName') }}</th>
+              <th class="px-5 py-3.5 font-medium">{{ i18n.t('users.colId') }}</th>
+              <th class="px-5 py-3.5 font-medium">{{ i18n.t('users.colUsername') }}</th>
+              <th class="px-5 py-3.5 font-medium">{{ i18n.t('users.colRole') }}</th>
+              <th class="px-5 py-3.5 font-medium text-right">{{ i18n.t('users.colActions') }}</th>
             </tr>
           </thead>
           <tbody>
@@ -57,7 +57,7 @@
                     [class]="u.role === 'admin'
                       ? 'bg-purple-100 dark:bg-purple-500/10 text-purple-700 dark:text-purple-400'
                       : 'bg-slate-100 dark:bg-[#1E293B] text-slate-600 dark:text-slate-400'">
-                    {{ u.role === 'admin' ? 'Administrador' : 'Usuario' }}
+                    {{ u.role === 'admin' ? i18n.t('common.admin') : i18n.t('common.user') }}
                   </span>
                 </td>
                 <td class="px-5 py-3.5 text-right">
@@ -81,7 +81,7 @@
             @empty {
               <tr>
                 <td colspan="5" class="px-5 py-10 text-center">
-                  <p class="text-slate-500">No se encontraron usuarios</p>
+                  <p class="text-slate-500">{{ i18n.t('users.noUsers') }}</p>
                 </td>
               </tr>
             }
@@ -106,7 +106,7 @@
                     [class]="u.role === 'admin'
                       ? 'bg-purple-100 dark:bg-purple-500/10 text-purple-700 dark:text-purple-400'
                       : 'bg-slate-100 dark:bg-[#1E293B] text-slate-600 dark:text-slate-400'">
-                    {{ u.role === 'admin' ? 'Administrador' : 'Usuario' }}
+                    {{ u.role === 'admin' ? i18n.t('common.admin') : i18n.t('common.user') }}
                   </span>
                 </div>
               </div>
@@ -127,11 +127,11 @@
             </div>
             <div class="grid grid-cols-2 gap-3 mt-3 pt-3 border-t border-slate-100 dark:border-[#1E293B] text-sm">
               <div>
-                <p class="text-xs text-slate-500">Cédula</p>
+                <p class="text-xs text-slate-500">{{ i18n.t('users.colId') }}</p>
                 <p class="font-medium text-slate-800 dark:text-white">{{ u.cedula }}</p>
               </div>
               <div>
-                <p class="text-xs text-slate-500">Usuario</p>
+                <p class="text-xs text-slate-500">{{ i18n.t('users.colUsername') }}</p>
                 <p class="font-medium text-slate-800 dark:text-white">{{ u.usuario }}</p>
               </div>
             </div>
@@ -139,7 +139,7 @@
         }
         @empty {
           <div class="py-10 text-center">
-            <p class="text-slate-500">No se encontraron usuarios</p>
+            <p class="text-slate-500">{{ i18n.t('users.noUsers') }}</p>
           </div>
         }
       </div>
@@ -151,7 +151,7 @@
   <div class="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/40 backdrop-blur-sm">
     <div class="bg-white dark:bg-[#0D1322] rounded-2xl rounded-b-none sm:rounded-2xl border border-slate-200 dark:border-[#1E293B] shadow-xl w-full sm:max-w-lg mx-0 sm:mx-4 p-5 sm:p-6 max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between mb-5 sm:mb-6">
-        <h3 class="text-lg font-bold text-slate-900 dark:text-white">{{ editandoId !== null ? 'Editar' : 'Nuevo' }} usuario</h3>
+        <h3 class="text-lg font-bold text-slate-900 dark:text-white">{{ editandoId !== null ? i18n.t('users.editUser') : i18n.t('users.newUserTitle') }}</h3>
         <button (click)="cerrarModal()" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 transition-colors">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
@@ -167,29 +167,29 @@
 
       <div class="space-y-4">
         <div>
-          <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Nombre completo</label>
-          <input type="text" [(ngModel)]="form.nombre" placeholder="Ej: Juan Pérez"
+          <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">{{ i18n.t('users.fullName') }}</label>
+          <input type="text" [(ngModel)]="form.nombre" [placeholder]="i18n.t('users.fullNamePlaceholder')"
             class="w-full px-3 py-2 bg-slate-50 dark:bg-[#1E293B] border border-slate-200 dark:border-[#334155] rounded-xl text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-500/30">
         </div>
         <div>
-          <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Cédula</label>
-          <input type="text" [(ngModel)]="form.cedula" placeholder="Ej: 12345678"
+          <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">{{ i18n.t('users.idNumber') }}</label>
+          <input type="text" [(ngModel)]="form.cedula" [placeholder]="i18n.t('users.idPlaceholder')"
             class="w-full px-3 py-2 bg-slate-50 dark:bg-[#1E293B] border border-slate-200 dark:border-[#334155] rounded-xl text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-500/30">
         </div>
         <div>
-          <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Usuario (para iniciar sesión)</label>
-          <input type="text" [(ngModel)]="form.usuario" placeholder="Ej: jperez"
+          <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">{{ i18n.t('users.loginUsername') }}</label>
+          <input type="text" [(ngModel)]="form.usuario" [placeholder]="i18n.t('users.loginPlaceholder')"
             class="w-full px-3 py-2 bg-slate-50 dark:bg-[#1E293B] border border-slate-200 dark:border-[#334155] rounded-xl text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-500/30">
         </div>
         <div>
           <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">
-            Contraseña {{ editandoId !== null ? '(dejar vacío para no cambiar)' : '' }}
+            {{ editandoId !== null ? i18n.t('users.passwordEdit') : i18n.t('users.passwordLabel') }}
           </label>
-          <input type="password" [(ngModel)]="form.contrasena" placeholder="Mínimo 6 caracteres"
+          <input type="password" [(ngModel)]="form.contrasena" [placeholder]="i18n.t('users.passwordPlaceholder')"
             class="w-full px-3 py-2 bg-slate-50 dark:bg-[#1E293B] border border-slate-200 dark:border-[#334155] rounded-xl text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-500/30">
         </div>
         <div>
-          <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">Rol</label>
+          <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">{{ i18n.t('users.roleLabel') }}</label>
           <div class="flex gap-2">
             <button (click)="form.role = 'usuario'"
               class="flex-1 px-3 py-2 text-sm font-medium rounded-xl border transition-all"

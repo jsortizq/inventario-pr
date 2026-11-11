@@ -1,6 +1,7 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { InventarioService, Producto } from '../../services/inventario.service';
+import { I18nService } from '../../i18n/i18n.service';
 
 @Component({
   selector: 'app-inventario',
@@ -9,6 +10,7 @@ import { InventarioService, Producto } from '../../services/inventario.service';
 })
 export class InventarioComponent {
   inv = inject(InventarioService);
+  i18n = inject(I18nService);
 
   modalAbierto = false;
   editandoId: number | null = null;

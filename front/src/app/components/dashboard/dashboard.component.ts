@@ -3,6 +3,7 @@ import { BaseChartDirective } from 'ng2-charts';
 import { ChartConfiguration } from 'chart.js';
 import { AuthService } from '../../services/auth.service';
 import { InventarioService, Producto } from '../../services/inventario.service';
+import { I18nService } from '../../i18n/i18n.service';
 import { interval, Subscription, forkJoin } from 'rxjs';
 
 @Component({
@@ -13,6 +14,7 @@ import { interval, Subscription, forkJoin } from 'rxjs';
 export class DashboardComponent implements OnInit, OnDestroy {
   auth = inject(AuthService);
   inv = inject(InventarioService);
+  i18n = inject(I18nService);
 
   gananciaNeta = signal(0);
   cajaActual = signal(0);
@@ -106,9 +108,10 @@ export class DashboardComponent implements OnInit, OnDestroy {
       gastosDias.push(totalG);
 
       if (i === 0) {
-        etiquetas.push('Hoy');
+        etiquetas.push(this.i18n.t('common.today'));
       } else {
-        etiquetas.push(d.toLocaleDateString('es', { day: 'numeric', month: 'short' }));
+        const locale = this.i18n.lang() === 'en' ? 'en' : 'es';
+        etiquetas.push(d.toLocaleDateString(locale, { day: 'numeric', month: 'short' }));
       }
     }
 
@@ -117,7 +120,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
       datasets: [
         {
           data: ingresos,
-          label: 'Ingresos',
+          label: this.i18n.t('dashboard.income'),
           borderColor: '#0EA5E9',
           backgroundColor: 'rgba(14,165,233,0.1)',
           fill: true,
@@ -128,7 +131,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
         },
         {
           data: gastosDias,
-          label: 'Gastos',
+          label: this.i18n.t('dashboard.expenses'),
           borderColor: '#EF4444',
           backgroundColor: 'rgba(239,68,68,0.05)',
           fill: true,

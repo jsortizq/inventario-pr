@@ -1,6 +1,7 @@
 import { Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { InventarioService, VentaDiaria, VentaEliminada } from '../../services/inventario.service';
+import { I18nService } from '../../i18n/i18n.service';
 
 @Component({
   selector: 'app-eliminar-ventas',
@@ -9,6 +10,7 @@ import { InventarioService, VentaDiaria, VentaEliminada } from '../../services/i
 })
 export class EliminarVentasComponent {
   inv = inject(InventarioService);
+  i18n = inject(I18nService);
 
   pestanaActiva = signal<'eliminar' | 'historial'>('eliminar');
   fechaFiltro = signal(new Date().toISOString().split('T')[0]);
