@@ -17,10 +17,17 @@ class UserFactory extends Factory
     public function definition(): array
     {
         return [
+            'cedula' => fake()->unique()->numberBetween(10000000, 1999999999),
             'nombre' => fake()->name(),
             'usuario' => fake()->unique()->userName(),
             'contrasena' => static::$password ??= Hash::make('password'),
+            'role' => 'usuario',
             'remember_token' => Str::random(10),
         ];
+    }
+
+    public function admin(): static
+    {
+        return $this->state(fn () => ['role' => 'admin']);
     }
 }

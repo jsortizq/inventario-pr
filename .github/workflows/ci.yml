@@ -11,7 +11,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        node-version: [18, 20]
+        node-version: [20, 22]
     defaults:
       run:
         working-directory: front
@@ -55,11 +55,10 @@ jobs:
         run: composer install --no-interaction --prefer-dist
 
       - name: Copy env
-        run: cp .env.example .env || true
+        run: cp .env.example .env
 
       - name: Generate key
-        run: php artisan key:generate || true
+        run: php artisan key:generate
 
       - name: Run tests
-        run: php artisan test || vendor/bin/phpunit
-        continue-on-error: true
+        run: php artisan test
