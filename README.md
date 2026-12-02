@@ -25,6 +25,15 @@ A full-stack **inventory and cash register system** for small retail businesses.
 - **Soft deletes** on products for audit integrity
 - **RESTful API** with proper validation and error responses
 
+## 🧪 Tests & requirements
+
+- **16 feature tests (PHPUnit, 68 assertions)** cover authentication, role permissions, box vs unit sales, all-or-nothing transactions on insufficient stock, sale voiding with stock rollback and audit trail, and the daily cash reconciliation formula. CI fails the build if any test fails.
+- **[Requirements specification (ES)](docs/requerimientos.md)**: actors and permissions, functional requirements, business rules, user stories with Gherkin acceptance criteria, non-functional requirements, a requirement → test traceability matrix, and a prioritized backlog of findings.
+
+```bash
+cd back && composer install && cp .env.example .env && php artisan key:generate && php artisan test
+```
+
 ## 🛠 Tech Stack
 
 | Layer | Technology |

@@ -9,6 +9,7 @@ use Carbon\Carbon;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 
 class VentaController extends Controller
 {
@@ -68,10 +69,12 @@ class VentaController extends Controller
                 $registradas[] = $venta;
             }
             DB::commit();
-        } catch (\Exception $e) {
+        } catch (\Throwable $e) {
             DB::rollBack();
+            // El detalle técnico va al log; al cliente no se le exponen datos internos.
+            Log::error('Error al registrar ventas', ['exception' => $e]);
             return response()->json([
-                'message' => 'Error al registrar ventas: ' . $e->getMessage(),
+                'message' => 'Error al registrar ventas',
             ], 500);
         }
 
